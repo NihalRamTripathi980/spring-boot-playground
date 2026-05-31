@@ -1,0 +1,58 @@
+package com.nihal.practice_35.__21.service;
+
+import com.nihal.practice_35.__21.dto.request.UserDetailsRequestDTO;
+import com.nihal.practice_35.__21.dto.response.UserDetailsResponseDTO;
+import com.nihal.practice_35.__21.entity.UserDetailsCK;
+import com.nihal.practice_35.__21.entity.UserDetailsEntity;
+import com.nihal.practice_35.__21.mapper.UserMapper;
+import com.nihal.practice_35.__21.repository.UserDetailsRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.ArrayList;
+import java.util.List;
+
+@Service
+public class UserDetailsService {
+
+    @Autowired
+    UserDetailsRepository userDetailsRepository;
+
+
+    public void saveUser(UserDetailsRequestDTO dto){
+        // This is used when we use Embeddable for Composite key
+//        UserDetailsCK userDetailsCK =new UserDetailsCK();
+//        userDetailsCK.setName(dto.getName());
+//        userDetailsCK.setEmail(dto.getEmail());
+//        UserDetailsEntity userDetails = new UserDetailsEntity();
+//        userDetails.setUserDetailsCK(userDetailsCK);
+//        userDetailsRepository.save(userDetails);
+
+        UserDetailsEntity userDetails = new UserDetailsEntity();
+        userDetails.setEmail(dto.getEmail());
+        userDetails.setName(dto.getName());
+        userDetailsRepository.save(userDetails);
+
+    }
+
+    public void updateUser(Long id, UserDetailsRequestDTO dto){
+
+        // This is used when we use Embeddable for Composite key
+       /* UserDetailsCK userDetailsCK =new UserDetailsCK();
+        userDetailsCK.setName(dto.getName());
+        userDetailsCK.setEmail(dto.getEmail());
+        UserDetailsEntity userDetails = userDetailsRepository.findById(id).get();
+        userDetails.setUserDetailsCK(userDetailsCK);
+        userDetailsRepository.save(userDetails);*/
+
+        UserDetailsEntity userDetails = userDetailsRepository.findById(id).get();
+        userDetails.setEmail(dto.getEmail());
+        userDetails.setName(dto.getName());
+        userDetailsRepository.save(userDetails);
+
+    }
+
+    public List<UserDetailsResponseDTO> getAllUsers(){
+        return userDetailsRepository.findAll().stream().map(UserMapper::toDTO).toList();
+    }
+}
