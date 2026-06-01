@@ -28,6 +28,18 @@ public class UserDetailsEntity {
     private String email;
     private String phone;
 
+    @OneToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "user_address_id")
+    private UserAddressEntity userAddress;
+
+    public UserAddressEntity getUserAddress() {
+        return userAddress;
+    }
+
+    public void setUserAddress(UserAddressEntity userAddress) {
+        this.userAddress = userAddress;
+    }
+
     public UserDetailsEntity() {
     }
 

@@ -1,6 +1,7 @@
 package com.nihal.practice_35.__21.dto.response;
 
 import com.nihal.practice_35.__21.entity.UserDetailsEntity;
+import com.nihal.practice_35.__21.mapper.UserMapper;
 
 public class UserDetailsResponseDTO {
 
@@ -9,6 +10,7 @@ public class UserDetailsResponseDTO {
     private String name;
     private String email;
     private String phone;
+    private UserAddressResponseDTO userAddressResponseDTO;
 
 
    public UserDetailsResponseDTO(UserDetailsEntity userDetailsEntity){
@@ -16,6 +18,7 @@ public class UserDetailsResponseDTO {
         this.name=userDetailsEntity.getName();
         this.email=userDetailsEntity.getEmail();
         this.phone=userDetailsEntity.getPhone();
+        this.userAddressResponseDTO= UserMapper.userAddressEntityToDTO(userDetailsEntity.getUserAddress());
     }
 
     public Long getId() {
@@ -48,5 +51,13 @@ public class UserDetailsResponseDTO {
 
     public void setPhone(String phone) {
         this.phone = phone;
+    }
+
+    public UserAddressResponseDTO getUserAddressResponseDTO() {
+        return userAddressResponseDTO;
+    }
+
+    public void setUserAddressResponseDTO(UserAddressResponseDTO userAddressResponseDTO) {
+        this.userAddressResponseDTO = userAddressResponseDTO;
     }
 }
