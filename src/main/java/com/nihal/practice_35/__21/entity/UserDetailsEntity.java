@@ -28,9 +28,28 @@ public class UserDetailsEntity {
     private String email;
     private String phone;
 
-    @OneToOne(cascade = CascadeType.ALL)
-    @JoinColumn(name = "user_address_id")
+
+    /**
+     By default, hibernate choose:
+     the Foreign Key (FK) name as : <field_name_id>
+     that’s why for "userAddress" it created the FK name as : user_address_id
+
+     Chooses the Primary Key (PK) of other table.
+
+     But If we need more control over it, we can use @JoinColumn annotation.
+
+     @JoinColumn(name = "user_address_id")
+     */
+    @OneToOne(cascade = {CascadeType.ALL})
+  @JoinColumns({
+      @JoinColumn(name = "address_street",referencedColumnName = "street"),
+      @JoinColumn(name = "address_pin_code",referencedColumnName = "pinCode"),
+    })
     private UserAddressEntity userAddress;
+
+    @OneToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "office_address_id", referencedColumnName = "id")
+    private  UserOfficeAddressEntity userOfficeAddress;
 
     public UserAddressEntity getUserAddress() {
         return userAddress;
