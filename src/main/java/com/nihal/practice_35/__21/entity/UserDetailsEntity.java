@@ -1,6 +1,7 @@
 package com.nihal.practice_35.__21.entity;
 
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import org.hibernate.annotations.Cache;
 import org.hibernate.annotations.CacheConcurrencyStrategy;
@@ -40,11 +41,13 @@ public class UserDetailsEntity {
 
      @JoinColumn(name = "user_address_id")
      */
-    @OneToOne(cascade = {CascadeType.ALL})
-  @JoinColumns({
+    @OneToOne(cascade = {CascadeType.ALL},fetch = FetchType.LAZY)
+   /* @JoinColumns({
       @JoinColumn(name = "address_street",referencedColumnName = "street"),
       @JoinColumn(name = "address_pin_code",referencedColumnName = "pinCode"),
-    })
+    })*/
+    @JoinColumn(name = "user_address_id")
+    @JsonManagedReference
     private UserAddressEntity userAddress;
 
     @OneToOne(cascade = CascadeType.ALL)

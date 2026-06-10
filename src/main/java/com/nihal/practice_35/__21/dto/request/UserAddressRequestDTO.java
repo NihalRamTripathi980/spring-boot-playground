@@ -7,6 +7,7 @@ public class UserAddressRequestDTO {
     private String state;
     private String country;
     private String pinCode;
+    private UserDetailsRequestDTO userDetailsRequestDTO;
 
     public Long getId() {
         return id;
@@ -54,5 +55,13 @@ public class UserAddressRequestDTO {
 
     public void setPinCode(String pinCode) {
         this.pinCode = pinCode;
+    }
+
+    public UserDetailsRequestDTO getUserDetailsRequestDTO() {
+        return userDetailsRequestDTO;
+    }
+
+    public void setUserDetailsRequestDTO(UserDetailsRequestDTO userDetailsRequestDTO) {
+        this.userDetailsRequestDTO = userDetailsRequestDTO;
     }
 }

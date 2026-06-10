@@ -8,3 +8,8 @@ CascadeType :-
 
 Without CascadeType, any operation on Parent do not affect Child entity.
 Managing Child entities explicitly can be error-prone. 
+
+
+
+1. OneToOne Unidirectional 
+2. OneToOne Bidirectional

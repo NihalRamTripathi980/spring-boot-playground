@@ -2,14 +2,14 @@ package com.nihal.practice_35.__21.service;
 
 import com.nihal.practice_35.__21.dto.request.UserDetailsRequestDTO;
 import com.nihal.practice_35.__21.dto.response.UserDetailsResponseDTO;
-import com.nihal.practice_35.__21.entity.UserDetailsCK;
 import com.nihal.practice_35.__21.entity.UserDetailsEntity;
+import com.nihal.practice_35.__21.exception.CustomException;
 import com.nihal.practice_35.__21.mapper.UserMapper;
 import com.nihal.practice_35.__21.repository.UserDetailsRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -19,7 +19,7 @@ public class UserDetailsService {
     UserDetailsRepository userDetailsRepository;
 
 
-    public void saveUser(UserDetailsRequestDTO dto){
+    public void saveUser(UserDetailsRequestDTO dto) {
         // This is used when we use Embeddable for Composite key
 //        UserDetailsCK userDetailsCK =new UserDetailsCK();
 //        userDetailsCK.setName(dto.getName());
@@ -37,7 +37,7 @@ public class UserDetailsService {
 
     }
 
-    public void updateUser(Long id, UserDetailsRequestDTO dto){
+    public void updateUser(Long id, UserDetailsRequestDTO dto) {
 
         // This is used when we use Embeddable for Composite key
        /* UserDetailsCK userDetailsCK =new UserDetailsCK();
@@ -54,7 +54,12 @@ public class UserDetailsService {
 
     }
 
-    public List<UserDetailsResponseDTO> getAllUsers(){
+    public List<UserDetailsResponseDTO> getAllUsers() {
         return userDetailsRepository.findAll().stream().map(UserMapper::toDTO).toList();
+    }
+
+    public UserDetailsResponseDTO getUserDetails(Long id) {
+        return userDetailsRepository.findById(id).map(UserMapper::toDTO).orElseThrow(() -> new CustomException(HttpStatus.NOT_FOUND,
+                "User Details Are not Available"));
     }
 }

@@ -8,7 +8,6 @@ import com.nihal.practice_35.__21.exception.ErrorResponse;
 import com.nihal.practice_35.__21.service.UserDetailsService;
 import com.nihal.practice_35.__21.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.data.repository.query.Param;
 import org.springframework.hateoas.Link;
 import org.springframework.hateoas.server.mvc.WebMvcLinkBuilder;
 import org.springframework.http.HttpHeaders;
@@ -32,7 +31,7 @@ public class UserController {
 
 
     @GetMapping("/test-jpa")
-    public List<UserDetailsResponseDTO> getUserDetailsList(){
+    public List<UserDetailsResponseDTO> getUserDetailsList() {
         UserDetailsRequestDTO requestDTO = new UserDetailsRequestDTO();
         requestDTO.setName("Nihal");
         requestDTO.setEmail("nihalramtripathi6@gmail.com");
@@ -41,18 +40,21 @@ public class UserController {
     }
 
     @PostMapping("/addUserDetails")
-    public List<UserDetailsResponseDTO> addUserDetails(@RequestBody UserDetailsRequestDTO requestDTO){
+    public List<UserDetailsResponseDTO> addUserDetails(@RequestBody UserDetailsRequestDTO requestDTO) {
         userDetailsService.saveUser(requestDTO);
         return userDetailsService.getAllUsers();
     }
 
     @PutMapping("/updateUserDetails/{id}")
-    public List<UserDetailsResponseDTO> addUserDetails(@PathVariable Long id, @RequestBody UserDetailsRequestDTO requestDTO){
-        userDetailsService.updateUser(id,requestDTO);
+    public List<UserDetailsResponseDTO> addUserDetails(@PathVariable Long id, @RequestBody UserDetailsRequestDTO requestDTO) {
+        userDetailsService.updateUser(id, requestDTO);
         return userDetailsService.getAllUsers();
     }
 
-
+    @GetMapping("/getUserDetails/{id}")
+    public UserDetailsResponseDTO getAllUsers(@PathVariable Long id) {
+        return userDetailsService.getUserDetails(id);
+    }
 
 
     @PostMapping(path = "/addUser")
@@ -65,10 +67,10 @@ public class UserController {
                 .withType("POST");
         userResponse.addLink(verifyLink);
         HttpHeaders headers = new HttpHeaders();
-        headers.add("My-Header1","SomeValue1");
-        headers.add("My-Header2","SomeValue2");
-    //    return new ResponseEntity<>(userResponse, HttpStatus.OK);
-        return  ResponseEntity.status(HttpStatus.OK).headers(headers).body(userResponse);
+        headers.add("My-Header1", "SomeValue1");
+        headers.add("My-Header2", "SomeValue2");
+        //    return new ResponseEntity<>(userResponse, HttpStatus.OK);
+        return ResponseEntity.status(HttpStatus.OK).headers(headers).body(userResponse);
     }
 
     @GetMapping(value = "/old-getuser")
@@ -83,8 +85,9 @@ public class UserController {
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
-        return ResponseEntity.status(HttpStatus.MOVED_PERMANENTLY).header("Location","/api/getuser").build();
+        return ResponseEntity.status(HttpStatus.MOVED_PERMANENTLY).header("Location", "/api/getuser").build();
     }
+
     @GetMapping(value = "/getuser")
     public String getNewUserMethod() {
         userService.getUser();
@@ -111,38 +114,38 @@ public class UserController {
         try {
             throw new CustomException(HttpStatus.BAD_GATEWAY, "request is not correct");
         } catch (CustomException e) {
-            ErrorResponse  errorResponse = new ErrorResponse(new Date(),e.getMessage(),e.getStatus().value());
-            return new ResponseEntity<>(errorResponse,e.getStatus());
-        }catch (Exception e){
-            ErrorResponse  errorResponse = new ErrorResponse(new Date(),e.getMessage(),HttpStatus.INTERNAL_SERVER_ERROR.value());
-            return new ResponseEntity<>(errorResponse,HttpStatus.INTERNAL_SERVER_ERROR);
+            ErrorResponse errorResponse = new ErrorResponse(new Date(), e.getMessage(), e.getStatus().value());
+            return new ResponseEntity<>(errorResponse, e.getStatus());
+        } catch (Exception e) {
+            ErrorResponse errorResponse = new ErrorResponse(new Date(), e.getMessage(), HttpStatus.INTERNAL_SERVER_ERROR.value());
+            return new ResponseEntity<>(errorResponse, HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }
 
     @GetMapping(value = "/get-user-history")
     public ResponseEntity<?> getUserHistory() {
-        throw new IllegalArgumentException( "Illegal Arguments found ");
+        throw new IllegalArgumentException("Illegal Arguments found ");
 
     }
 
     @GetMapping(value = "/get-users")
-    public ResponseEntity<List<UserResponse>> getUserList(){
+    public ResponseEntity<List<UserResponse>> getUserList() {
         //userService.createTable();
-        userService.insertUser("nihal_123",18);
-        userService.insertUser("shiva_om",1);
-        List<UserResponse> userResponseList =userService.getUsers();
+        userService.insertUser("nihal_123", 18);
+        userService.insertUser("shiva_om", 1);
+        List<UserResponse> userResponseList = userService.getUsers();
         return ResponseEntity.status(HttpStatus.OK).body(userResponseList);
     }
 
 
-    @ExceptionHandler(CustomException.class)
-    public ResponseEntity<String> handleCustomException(CustomException e){
-      return  new ResponseEntity<>(e.getMessage(),e.getStatus());
-    }
+   /* @ExceptionHandler(CustomException.class)
+    public ResponseEntity<String> handleCustomException(CustomException e) {
+        return new ResponseEntity<>(e.getMessage(), e.getStatus());
+    }*/
 
-    @ExceptionHandler(Exception.class)
-    public ResponseEntity<ErrorResponse> handleCustomException(Exception e){
-        ErrorResponse errorResponse = new ErrorResponse(new Date(),e.getMessage(),HttpStatus.INTERNAL_SERVER_ERROR.value());
-        return  new ResponseEntity<>(errorResponse,HttpStatus.BAD_REQUEST);
-    }
+   /* @ExceptionHandler(Exception.class)
+    public ResponseEntity<ErrorResponse> handleCustomException(Exception e) {
+        ErrorResponse errorResponse = new ErrorResponse(new Date(), e.getMessage(), HttpStatus.INTERNAL_SERVER_ERROR.value());
+        return new ResponseEntity<>(errorResponse, HttpStatus.BAD_REQUEST);
+    }*/
 }

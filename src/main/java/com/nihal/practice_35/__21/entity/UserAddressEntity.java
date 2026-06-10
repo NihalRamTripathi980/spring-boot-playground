@@ -1,19 +1,34 @@
 package com.nihal.practice_35.__21.entity;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonIdentityInfo;
+import com.fasterxml.jackson.annotation.ObjectIdGenerators;
 import jakarta.persistence.*;
+import org.hibernate.annotations.Cascade;
 
 @Entity
-@Table(name = "user_address",schema = "ONBOARDING")
+@Table(name = "user_address", schema = "ONBOARDING")
+@JsonIdentityInfo(
+        generator = ObjectIdGenerators.PropertyGenerator.class,
+        property = "id"
+)
+/// During serialization , Jackson gives the unique ID to the entity (based on property field).
+/// Though which Jackson can know if that particular id entity is already serialized before, then it skip the serialization
 public class UserAddressEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
+    @Column(name = "user_address_id")
     private Long id;
     private String street;
     private String city;
     private String state;
     private String country;
     private String pinCode;
+    @OneToOne(mappedBy = "userAddress", fetch = FetchType.EAGER)
+    @JsonBackReference
+    @Cascade(value= org.hibernate.annotations.CascadeType.ALL)
+    private UserDetailsEntity userDetails;
 
     public UserAddressEntity() {
     }
@@ -64,5 +79,13 @@ public class UserAddressEntity {
 
     public void setPinCode(String pinCode) {
         this.pinCode = pinCode;
+    }
+
+    public UserDetailsEntity getUserDetails() {
+        return userDetails;
+    }
+
+    public void setUserDetails(UserDetailsEntity userDetails) {
+        this.userDetails = userDetails;
     }
 }

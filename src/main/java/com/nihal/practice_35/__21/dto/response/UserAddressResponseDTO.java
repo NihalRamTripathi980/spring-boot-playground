@@ -11,13 +11,14 @@ public class UserAddressResponseDTO {
     private String country;
     private String pinCode;
 
+
     public UserAddressResponseDTO(UserAddressEntity userAddress) {
-        this.id=userAddress.getId();
-        this.street=userAddress.getStreet();
-        this.city=userAddress.getCity();
-        this.state=userAddress.getState();
-        this.country= userAddress.getCountry();
-        this.pinCode=userAddress.getPinCode();
+        this.id = userAddress.getId();
+        this.street = userAddress.getStreet();
+        this.city = userAddress.getCity();
+        this.state = userAddress.getState();
+        this.country = userAddress.getCountry();
+        this.pinCode = userAddress.getPinCode();
     }
 
     public Long getId() {
@@ -67,4 +68,5 @@ public class UserAddressResponseDTO {
     public void setPinCode(String pinCode) {
         this.pinCode = pinCode;
     }
+
 }
