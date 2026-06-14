@@ -1,12 +1,13 @@
 package com.nihal.practice_35.__21.entity;
 
 
+import com.fasterxml.jackson.annotation.JsonIdentityInfo;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
+import com.fasterxml.jackson.annotation.ObjectIdGenerators;
 import jakarta.persistence.*;
 import org.hibernate.annotations.Cache;
 import org.hibernate.annotations.CacheConcurrencyStrategy;
 
-import java.util.ArrayList;
 import java.util.List;
 
 //@IdClass(UserDetailsCK.class)
@@ -16,6 +17,10 @@ import java.util.List;
         @UniqueConstraint(columnNames = {"user_nam", "email"}) // composite unique constraint
 })
 @Cache(usage = CacheConcurrencyStrategy.READ_WRITE, region = "userDetailsCache")
+@JsonIdentityInfo(
+        generator = ObjectIdGenerators.PropertyGenerator.class,
+        property = "id"
+)
 public class UserDetailsEntity {
 
     @Id
@@ -34,18 +39,18 @@ public class UserDetailsEntity {
 
 
     /**
-     By default, hibernate choose:
-     the Foreign Key (FK) name as : <field_name_id>
-     that’s why for "userAddress" it created the FK name as : user_address_id
-
-     Chooses the Primary Key (PK) of other table.
-
-     But If we need more control over it, we can use @JoinColumn annotation.
-
-     @JoinColumn(name = "user_address_id")
+     * By default, hibernate choose:
+     * the Foreign Key (FK) name as : <field_name_id>
+     * that’s why for "userAddress" it created the FK name as : user_address_id
+     * <p>
+     * Chooses the Primary Key (PK) of other table.
+     * <p>
+     * But If we need more control over it, we can use @JoinColumn annotation.
+     *
+     * @JoinColumn(name = "user_address_id")
      */
 
-    @OneToOne(cascade = {CascadeType.ALL},fetch = FetchType.LAZY)
+    @OneToOne(cascade = {CascadeType.ALL}, fetch = FetchType.LAZY)
    /* @JoinColumns({
       @JoinColumn(name = "address_street",referencedColumnName = "street"),
       @JoinColumn(name = "address_pin_code",referencedColumnName = "pinCode"),
@@ -56,13 +61,13 @@ public class UserDetailsEntity {
 
     @OneToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "office_address_id", referencedColumnName = "id")
-    private  UserOfficeAddressEntity userOfficeAddress;
+    private UserOfficeAddressEntity userOfficeAddress;
 
 
-
-    @OneToMany(cascade = CascadeType.ALL,orphanRemoval = true)
+    //    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
+// @JoinColumn(name = "user_id_fk", referencedColumnName = "id")  // One -To-Many Unidirectional
+    @OneToMany(mappedBy = "userDetails", cascade = CascadeType.ALL) // One-To-Many bidirectional
     @Column(name = "order_details")
-    @JoinColumn(name = "user_id_fk",referencedColumnName = "id")
     private List<OrderDetailsEntity> orderDetailsEntity;
 
 
@@ -75,8 +80,6 @@ public class UserDetailsEntity {
     }
 
 
-
-
     public UserOfficeAddressEntity getUserOfficeAddress() {
         return userOfficeAddress;
     }
@@ -84,8 +87,6 @@ public class UserDetailsEntity {
     public void setUserOfficeAddress(UserOfficeAddressEntity userOfficeAddress) {
         this.userOfficeAddress = userOfficeAddress;
     }
-
-
 
 
     public UserAddressEntity getUserAddress() {
