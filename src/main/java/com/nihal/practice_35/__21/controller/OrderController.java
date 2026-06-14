@@ -1,6 +1,7 @@
 package com.nihal.practice_35.__21.controller;
 
 
+import com.nihal.practice_35.__21.dto.response.OrderDetailsResponseDTO;
 import com.nihal.practice_35.__21.service.OrderService;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -19,8 +20,8 @@ public class OrderController {
     }
 
     @GetMapping(value = "/getDetails/{id}")
-    public void getOrderDetailsById(@PathVariable Long id){
-        orderService.getOrderById(id);
+    public OrderDetailsResponseDTO getOrderDetailsById(@PathVariable Long id){
+       return orderService.getOrderById(id);
     }
 
 

@@ -148,6 +148,13 @@ public class UserController {
     }
 
 
+    @DeleteMapping("/user/testOrphan/{id}/{orderId}")
+    public void testOrphan(@PathVariable Long id,@PathVariable Long orderId){
+
+        userDetailsService.removeFirstOrder(id,orderId);
+    }
+
+
    /* @ExceptionHandler(CustomException.class)
     public ResponseEntity<String> handleCustomException(CustomException e) {
         return new ResponseEntity<>(e.getMessage(), e.getStatus());

@@ -9,6 +9,7 @@ import com.nihal.practice_35.__21.repository.UserDetailsRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -61,5 +62,17 @@ public class UserDetailsService {
     public UserDetailsResponseDTO getUserDetails(Long id) {
         return userDetailsRepository.findById(id).map(UserMapper::toDTO).orElseThrow(() -> new CustomException(HttpStatus.NOT_FOUND,
                 "User Details Are not Available"));
+    }
+
+
+    @Transactional
+    public void removeFirstOrder(Long userId, Long orderId) {
+
+        UserDetailsEntity user = userDetailsRepository.findById(userId)
+                .orElseThrow(() -> new CustomException(HttpStatus.NOT_FOUND,"User not found"));
+
+        if (!user.getOrderDetailsEntity().isEmpty()) {
+            user.getOrderDetailsEntity().removeIf(order->order.getId().equals(orderId));
+        }
     }
 }

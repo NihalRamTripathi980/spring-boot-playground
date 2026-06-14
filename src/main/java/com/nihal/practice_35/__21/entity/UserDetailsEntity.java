@@ -60,7 +60,7 @@ public class UserDetailsEntity {
 
 
 
-    @OneToMany(cascade = CascadeType.ALL)
+    @OneToMany(cascade = CascadeType.ALL,orphanRemoval = true)
     @Column(name = "order_details")
     @JoinColumn(name = "user_id_fk",referencedColumnName = "id")
     private List<OrderDetailsEntity> orderDetailsEntity;
