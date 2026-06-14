@@ -1,7 +1,10 @@
 package com.nihal.practice_35.__21.dto.response;
 
 import com.nihal.practice_35.__21.entity.UserDetailsEntity;
+import com.nihal.practice_35.__21.mapper.OrderMapper;
 import com.nihal.practice_35.__21.mapper.UserMapper;
+
+import java.util.List;
 
 public class UserDetailsResponseDTO {
 
@@ -11,14 +14,23 @@ public class UserDetailsResponseDTO {
     private String email;
     private String phone;
     private UserAddressResponseDTO userAddressResponseDTO;
+    private List<OrderDetailsResponseDTO> orderDetails;
 
+    public List<OrderDetailsResponseDTO> getOrderDetails() {
+        return orderDetails;
+    }
 
-   public UserDetailsResponseDTO(UserDetailsEntity userDetailsEntity){
+    public void setOrderDetails(List<OrderDetailsResponseDTO> orderDetails) {
+        this.orderDetails = orderDetails;
+    }
+
+    public UserDetailsResponseDTO(UserDetailsEntity userDetailsEntity){
         this.id=userDetailsEntity.getId();
         this.name=userDetailsEntity.getName();
         this.email=userDetailsEntity.getEmail();
         this.phone=userDetailsEntity.getPhone();
         this.userAddressResponseDTO= UserMapper.userAddressEntityToDTO(userDetailsEntity.getUserAddress());
+        this.orderDetails= UserMapper.orderDetailsEntityToDTO(userDetailsEntity.getOrderDetailsEntity());
     }
 
     public Long getId() {

@@ -1,12 +1,18 @@
 package com.nihal.practice_35.__21.mapper;
 
 
+import com.nihal.practice_35.__21.dto.request.OrderDetailsRequestDTO;
 import com.nihal.practice_35.__21.dto.request.UserAddressRequestDTO;
 import com.nihal.practice_35.__21.dto.request.UserDetailsRequestDTO;
+import com.nihal.practice_35.__21.dto.response.OrderDetailsResponseDTO;
 import com.nihal.practice_35.__21.dto.response.UserAddressResponseDTO;
 import com.nihal.practice_35.__21.dto.response.UserDetailsResponseDTO;
+import com.nihal.practice_35.__21.entity.OrderDetailsEntity;
 import com.nihal.practice_35.__21.entity.UserAddressEntity;
 import com.nihal.practice_35.__21.entity.UserDetailsEntity;
+
+import java.util.Collections;
+import java.util.List;
 
 public class UserMapper {
 
@@ -24,6 +30,7 @@ public class UserMapper {
         entity.setEmail(dto.getEmail());
         entity.setPhone(dto.getPhone());
         entity.setUserAddress(userAddressDTOToEntity(dto.getUserAddress()));
+        entity.setOrderDetailsEntity(toOrderDetailsEntities(dto.getOrderDetails()));
         return entity;
     }
 
@@ -51,5 +58,25 @@ public class UserMapper {
         entity.setUserDetails(userDetailsDTOToEntity(dto.getUserDetailsRequestDTO()));
 
         return entity;
+    }
+
+    public static  List<OrderDetailsResponseDTO> orderDetailsEntityToDTO(List<OrderDetailsEntity> entity){
+        if (entity == null) {
+            return null;
+        }
+        return entity.stream().map(OrderDetailsResponseDTO::new).toList();
+    }
+
+
+    public static List<OrderDetailsEntity> toOrderDetailsEntities(
+            List<OrderDetailsRequestDTO> dtos) {
+
+        if (dtos == null) {
+            return Collections.emptyList();
+        }
+
+        return dtos.stream()
+                .map(OrderMapper::toEntity)
+                .toList();
     }
 }

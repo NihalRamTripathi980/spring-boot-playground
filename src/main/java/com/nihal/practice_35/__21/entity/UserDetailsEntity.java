@@ -6,6 +6,9 @@ import jakarta.persistence.*;
 import org.hibernate.annotations.Cache;
 import org.hibernate.annotations.CacheConcurrencyStrategy;
 
+import java.util.ArrayList;
+import java.util.List;
+
 //@IdClass(UserDetailsCK.class)
 @Entity
 @Table(name = "user_details", schema = "ONBOARDING", uniqueConstraints = {
@@ -41,6 +44,7 @@ public class UserDetailsEntity {
 
      @JoinColumn(name = "user_address_id")
      */
+
     @OneToOne(cascade = {CascadeType.ALL},fetch = FetchType.LAZY)
    /* @JoinColumns({
       @JoinColumn(name = "address_street",referencedColumnName = "street"),
@@ -53,6 +57,36 @@ public class UserDetailsEntity {
     @OneToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "office_address_id", referencedColumnName = "id")
     private  UserOfficeAddressEntity userOfficeAddress;
+
+
+
+    @OneToMany(cascade = CascadeType.ALL)
+    @Column(name = "order_details")
+    @JoinColumn(name = "user_id_fk",referencedColumnName = "id")
+    private List<OrderDetailsEntity> orderDetailsEntity;
+
+
+    public List<OrderDetailsEntity> getOrderDetailsEntity() {
+        return orderDetailsEntity;
+    }
+
+    public void setOrderDetailsEntity(List<OrderDetailsEntity> orderDetailsEntity) {
+        this.orderDetailsEntity = orderDetailsEntity;
+    }
+
+
+
+
+    public UserOfficeAddressEntity getUserOfficeAddress() {
+        return userOfficeAddress;
+    }
+
+    public void setUserOfficeAddress(UserOfficeAddressEntity userOfficeAddress) {
+        this.userOfficeAddress = userOfficeAddress;
+    }
+
+
+
 
     public UserAddressEntity getUserAddress() {
         return userAddress;

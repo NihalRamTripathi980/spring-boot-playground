@@ -138,6 +138,16 @@ public class UserController {
     }
 
 
+
+
+
+    @PostMapping("/addUserOrdersDetails")
+    public List<UserDetailsResponseDTO> saveUserOrders(@RequestBody UserDetailsRequestDTO requestDTO) {
+        userDetailsService.saveUser(requestDTO);
+        return userDetailsService.getAllUsers();
+    }
+
+
    /* @ExceptionHandler(CustomException.class)
     public ResponseEntity<String> handleCustomException(CustomException e) {
         return new ResponseEntity<>(e.getMessage(), e.getStatus());

@@ -27,13 +27,13 @@ public class UserDetailsService {
 //        UserDetailsEntity userDetails = new UserDetailsEntity();
 //        userDetails.setUserDetailsCK(userDetailsCK);
 //        userDetailsRepository.save(userDetails);
-
-        UserDetailsEntity userDetails = new UserDetailsEntity();
-        userDetails.setEmail(dto.getEmail());
-        userDetails.setName(dto.getName());
-        userDetails.setPhone(dto.getPhone());
-        userDetails.setUserAddress(UserMapper.userAddressDTOToEntity(dto.getUserAddress()));
-        userDetailsRepository.save(userDetails);
+        UserMapper.userDetailsDTOToEntity(dto);
+//        UserDetailsEntity userDetails = new UserDetailsEntity();
+//        userDetails.setEmail(dto.getEmail());
+//        userDetails.setName(dto.getName());
+//        userDetails.setPhone(dto.getPhone());
+//        userDetails.setUserAddress(UserMapper.userAddressDTOToEntity(dto.getUserAddress()));
+        userDetailsRepository.save(UserMapper.userDetailsDTOToEntity(dto));
 
     }
 

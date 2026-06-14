@@ -1,5 +1,7 @@
 package com.nihal.practice_35.__21.dto.request;
 
+import java.util.List;
+
 public class UserDetailsRequestDTO {
 
     private Long id;
@@ -7,6 +9,15 @@ public class UserDetailsRequestDTO {
     private  String email;
     private String phone;
     private UserAddressRequestDTO userAddress;
+    private List<OrderDetailsRequestDTO> orderDetails;
+
+    public List<OrderDetailsRequestDTO> getOrderDetails() {
+        return orderDetails;
+    }
+
+    public void setOrderDetails(List<OrderDetailsRequestDTO> orderDetails) {
+        this.orderDetails = orderDetails;
+    }
 
     public Long getId() {
         return id;
